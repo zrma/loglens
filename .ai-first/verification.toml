@@ -1,0 +1,7 @@
+schema_version = 1
+
+[[checks]]
+id = "native-check"
+argv = ["pnpm", "run", "check"]
+coverage = ["린트·하네스·테스트·빌드·번들 크기·Rust 검사"]
+timeout_seconds = 1800
