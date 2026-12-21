@@ -73,8 +73,8 @@
 
 5. **검증**
    - 반복 중에는 focused check를 사용합니다.
-   - commit/push 전에는 docs-only 변경이어도 `pnpm check`를 실행합니다. publish되는 상태에는 명확한 품질 신호가 남아야 합니다.
-   - harness나 운영 문서를 바꿨다면 `pnpm check:harness` 실패를 먼저 해소한 뒤 전체 gate로 넘어갑니다.
+   - AI-first 갱신만 있을 때는 `python3 .ai-first/verify.py --run --base <sha>`의 범위 통과를 사용합니다. 그 외 commit/push 전에는 `pnpm check`를 실행합니다. publish되는 상태에는 명확한 품질 신호가 남아야 합니다.
+   - harness나 운영 문서를 바꿨다면 `pnpm check:harness` 실패를 먼저 해소한 뒤 변경 범위에 맞는 gate로 넘어갑니다.
    - 자율 실행 절차나 품질 GC 기준을 바꿨다면 `pnpm check:agent-gc` 실패를 먼저 해소합니다.
 
 6. **Publish**
@@ -91,7 +91,7 @@ publish 가능한 상태로 보기 전에 에이전트는 로컬에서 자체 �
 2. 변경 범위에 맞는 focused check를 먼저 실행하고 실패하면 같은 루프 안에서 수정합니다.
 3. UI 흐름이 바뀌면 sample session 기반 smoke test나 수동 앱 확인으로 사용자가 볼 동작을 검증합니다.
 4. 대용량/성능 경계가 걸린 변경은 작은 fixture만 보지 말고 large-log fixture나 동등한 대체 검증을 실행합니다.
-5. 마지막 publish gate는 `pnpm check`입니다.
+5. 제품의 제품의 마지막 publish gate는 `pnpm check`입니다. AI-first 단독 갱신은 위 범위 규칙을 따릅니다. AI-first 단독 갱신은 위 범위 규칙을 따릅니다.
 6. push 이후 CI나 리뷰 피드백을 확인할 수 있는 상황이면 실패/피드백을 다시 작업 루프에 넣고, 접근 권한이 없거나 제품 판단이 필요한 경우에만 에스컬레이션합니다.
 
 ## 검증 계층
@@ -135,7 +135,7 @@ pnpm check:runtime-smoke
 1. 첫 번째 actionable error를 읽고 최소 책임 변경을 찾습니다.
 2. 넓은 rewrite 없이 로컬에서 수정합니다.
 3. 실패했던 검증을 다시 실행합니다.
-4. publish 전에는 `pnpm check`를 다시 실행합니다.
+4. 제품 변경은 publish 전 `pnpm check`를 다시 실행합니다.
 5. 외부 상태가 없어 실패하거나 저장소 계약 밖의 제품 판단이 필요한 경우에만 에스컬레이션합니다.
 
 테스트를 약화하거나 lint rule을 풀거나 coverage를 지워 실패를 숨기지 않습니다. 사용자가 그런 policy change를 명시적으로 요청했다면 문서를 함께 갱신해 이유를 남깁니다.

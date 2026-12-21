@@ -5,3 +5,52 @@ id = "native-check"
 argv = ["pnpm", "run", "check"]
 coverage = ["린트·하네스·테스트·빌드·번들 크기·Rust 검사"]
 timeout_seconds = 1800
+
+# AI-first verification scopes
+
+[[checks]]
+id = "interface"
+argv = ["scripts/check-agent-harness-interface.sh"]
+coverage = ["AI-first 생성물, 하네스와 공개 경계"]
+
+[[checks]]
+id = "runtime"
+argv = ["python3", ".ai-first/vcs.py", "--help"]
+coverage = ["VCS 도구 로딩과 CLI 구성 확인"]
+
+[[checks]]
+id = "binding"
+argv = ["python3", ".ai-first/verify.py", "--plan"]
+coverage = ["저장소 검증 설정과 실행 계획 해석"]
+
+[[checks]]
+id = "harness"
+argv = ["node", "scripts/check-agent-harness.mjs"]
+coverage = ["운영 문서와 CI 계약"]
+
+[[checks]]
+id = "quality"
+argv = ["node", "scripts/check-agent-gc.mjs"]
+coverage = ["품질 관리와 문서 일관성"]
+
+[[scopes]]
+paths = [
+  "AGENTS.md",
+  "docs/agent-harness.md",
+  ".agents/skills/ai-first-verify/SKILL.md",
+  ".agents/skills/ai-first-verify/agents/openai.yaml",
+  ".ai-first.lock",
+  ".ai-first.toml",
+  ".ai-first/overlays/agents-project.md",
+  ".ai-first/overlays/agents-first-read.md",
+  ".ai-first/overlays/harness-project.md",
+]
+checks = ["interface", "harness", "quality"]
+
+[[scopes]]
+paths = [
+  ".ai-first/vcs.py",
+  ".ai-first/verify.py",
+  ".ai-first/check.py",
+]
+checks = ["interface", "harness", "quality", "runtime", "binding"]
