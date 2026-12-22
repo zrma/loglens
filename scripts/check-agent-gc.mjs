@@ -97,8 +97,21 @@ check("status and roadmap keep quality drift explicit", () => {
   assert(roadmap.includes("품질 GC"), "docs/roadmap.md must keep recurring quality GC on the roadmap.");
 });
 
+function hasDebtMarker(path, text) {
+  // 생성된 작업 지침에서 디렉터리 이름을 설명하는 표현만 제외한다.
+  const guidance = path === "AGENTS.md" || path === "docs/agent-harness.md";
+  const content = guidance ? text.replaceAll("TODO 디렉터리", "") : text;
+  return /\b(TODO|FIXME|TBD|XXX|HACK)\b/.test(content);
+}
+
+check("directory guidance does not hide unresolved work", () => {
+  const phrase = "빈 TODO 디렉터리가 남으면";
+  assert(!hasDebtMarker("AGENTS.md", phrase), "allow directory guidance");
+  assert(hasDebtMarker("docs/agent-harness.md", phrase + " TODO: fix"), "keep adjacent markers");
+  assert(hasDebtMarker("src/example.ts", phrase), "keep source markers");
+});
+
 check("repo text does not accumulate unresolved debt markers", () => {
-  const markerPattern = /\b(TODO|FIXME|TBD|XXX|HACK)\b/;
   const offenders = [];
 
   for (const path of projectFiles()) {
@@ -107,7 +120,7 @@ check("repo text does not accumulate unresolved debt markers", () => {
     }
 
     const text = readText(path);
-    if (markerPattern.test(text)) {
+    if (hasDebtMarker(path, text)) {
       offenders.push(path);
     }
   }
