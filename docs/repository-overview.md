@@ -61,7 +61,7 @@
 
 - 위치: [`src-tauri/src/lib.rs`](../src-tauri/src/lib.rs)
 - 역할:
-- `tauri-plugin-dialog`, `tauri-plugin-fs`, `tauri-plugin-opener` 초기화
+- `tauri-plugin-dialog`, `tauri-plugin-fs` 초기화
 - 선택 파일 단위 파일 시스템 scope 설정
 - 앱 실행 부트스트랩
 

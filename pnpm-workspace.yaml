@@ -8,5 +8,5 @@ overrides:
   lodash: ^4.17.23
   minimatch: ^9.0.7
   rollup: ^4.59.0
-  "undici@>=7.0.0 <7.28.0": 7.28.0
+  "undici@>=7.0.0 <7.30.1": 7.30.1
   "yaml@<2.8.1": 2.8.3
